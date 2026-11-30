@@ -39,7 +39,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
 
   return (
     <section id="kontak" className={"w-full " + (className || "")}>
-      <div className="m-2 rounded-[20px] overflow-hidden relative min-h-[640px] md:h-screen md:min-h-[800px] flex flex-col font-sans">
+      <div className="m-2 rounded-[20px] overflow-hidden relative md:h-screen md:min-h-[800px] flex flex-col font-sans">
         {/* Background Image */}
         <div
           className="absolute inset-0 z-0"
@@ -51,13 +51,13 @@ export default function Footer04Kelo({ className }: { className?: string }) {
         />
 
         {/* Row 1 — Headline + Link Pills */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 md:px-20 pt-16 md:pt-20 pb-8 md:pb-10">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 md:px-20 pt-12 md:pt-20 pb-6 md:pb-10">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" as const }}
-            className="text-[40px] sm:text-[56px] md:text-[80px] font-[800] text-white leading-none tracking-[-0.02em] text-center break-words drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]"
+            className="text-[30px] sm:text-[44px] md:text-[80px] font-[800] text-white leading-none tracking-[-0.02em] text-center break-words drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]"
           >
             {footer.headline}
           </motion.h1>
@@ -67,7 +67,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" as const }}
-            className="mt-10 w-full max-w-[520px] h-16 p-2 gap-2 bg-white/18 backdrop-blur-md rounded-full border border-white/25 flex overflow-hidden"
+            className="mt-6 md:mt-10 w-full max-w-[520px] h-14 md:h-16 p-1.5 md:p-2 gap-2 bg-white/18 backdrop-blur-md rounded-full border border-white/25 flex overflow-hidden"
           >
             <a
               href={footer.instagram}
@@ -94,25 +94,25 @@ export default function Footer04Kelo({ className }: { className?: string }) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[24px] mx-3 md:mx-5 mb-3 md:mb-5 p-6 md:p-10 shadow-2xl"
+          className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[20px] md:rounded-[24px] mx-3 md:mx-5 mb-3 md:mb-5 p-5 md:p-10 shadow-2xl"
         >
           {/* Footer Row A */}
-          <div className="flex flex-col md:flex-row justify-between gap-8 md:gap-10">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:flex-row md:justify-between md:gap-10">
             {/* Column 1 — Brand */}
-            <div className="md:w-[30%]">
+            <div className="col-span-2 md:w-[30%]">
               <div className="flex items-center gap-2">
                 <span className="text-white font-semibold text-[18px] leading-none tracking-tight">
                   {unit.name}
                 </span>
               </div>
-              <p className="mt-3 text-white/55 text-[13px] leading-relaxed max-w-[260px]">
+              <p className="hidden md:block mt-3 text-white/55 text-[13px] leading-relaxed max-w-[260px]">
                 {unit.theme}
               </p>
             </div>
 
             {/* Column 2 — Lokasi */}
             <div>
-              <h4 className="text-white text-[13px] font-semibold mb-4">Lokasi</h4>
+              <h4 className="text-white text-[12px] md:text-[13px] font-semibold mb-2 md:mb-4">Lokasi</h4>
               <ul className="space-y-0 md:space-y-2">
                 {[
                   "Desa " + unit.desa,
@@ -120,7 +120,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
                   "Kabupaten " + unit.kabupaten,
                   "Provinsi " + unit.provinsi,
                 ].map((line: string) => (
-                  <li key={line} className="text-white/60 text-[13px]">
+                  <li key={line} className="text-white/60 text-[12px] md:text-[13px]">
                     {line}
                   </li>
                 ))}
@@ -129,7 +129,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
 
             {/* Column 3 — Navigasi */}
             <div>
-              <h4 className="text-white text-[13px] font-semibold mb-4">Navigasi</h4>
+              <h4 className="text-white text-[12px] md:text-[13px] font-semibold mb-2 md:mb-4">Navigasi</h4>
               <ul className="space-y-0 md:space-y-2">
                 {nav.map((item: { label: string; href: string }) => (
                   <li key={item.href}>
@@ -142,8 +142,8 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             </div>
 
             {/* Column 4 — Kontak */}
-            <div>
-              <h4 className="text-white text-[13px] font-semibold mb-4">Kontak</h4>
+            <div className="col-span-2 md:col-auto">
+              <h4 className="text-white text-[12px] md:text-[13px] font-semibold mb-2 md:mb-4">Kontak</h4>
               <ul className="space-y-0 md:space-y-2">
                 <li>
                   <a href={footer.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-white/60 text-[13px] hover:text-white transition-colors md:min-h-0">
@@ -160,10 +160,10 @@ export default function Footer04Kelo({ className }: { className?: string }) {
           </div>
 
           {/* Footer Row B */}
-          <div className="mt-6 pt-5 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="mt-5 md:mt-6 pt-4 md:pt-5 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-4">
-              <span className="text-white/50 text-[12px]">Ikuti kami:</span>
-              <div className="flex gap-4">
+              <span className="hidden md:inline text-white/50 text-[12px]">Ikuti kami:</span>
+              <div className="flex gap-3 md:gap-4">
                 {socialIcons.map((social) => (
                   <a
                     key={social.name}
@@ -182,7 +182,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
           </div>
 
           {/* Photo credit */}
-          <p className="mt-4 text-white/40 text-[11px] leading-relaxed">
+          <p className="mt-3 md:mt-4 text-white/40 text-[10px] md:text-[11px] leading-relaxed">
             Foto: Wikimedia Commons — Saska Rahmad Feriska (CC BY-SA 4.0), Bakti Wawan Kartyawan (CC BY-SA 4.0), Kennf1 (CC BY 4.0), Lip Kee (CC BY-SA 2.0), Nerissa Lyra (CC BY-SA 4.0). Data: purwobinangun.desa.id
           </p>
         </motion.div>

@@ -45,7 +45,7 @@ export default function Integration01Kelo({ className }: { className?: string })
 
           <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6">
             <div className="order-1 lg:order-2 flex flex-col gap-2">
-              <div className="relative z-0 h-[320px] sm:h-[420px] lg:h-[560px] rounded-[20px] overflow-hidden border border-[#eaebea]">
+              <div className="relative z-0 h-[260px] sm:h-[360px] lg:h-[560px] rounded-[20px] overflow-hidden border border-[#eaebea]">
                 <iframe
                   key={mapSrc}
                   src={mapSrc}
@@ -77,21 +77,21 @@ export default function Integration01Kelo({ className }: { className?: string })
               </a>
             </div>
 
-            <div className="order-2 lg:order-1 flex flex-col gap-3 lg:max-h-[560px] lg:overflow-y-auto pr-1">
+            <div className="order-2 lg:order-1 flex gap-2 -mx-4 px-4 pb-1 overflow-x-auto scroll-px-4 snap-x snap-mandatory md:mx-0 md:scroll-px-0 md:px-0 md:pb-0 md:flex-col md:gap-3 md:overflow-visible md:snap-none lg:max-h-[560px] lg:overflow-y-auto lg:pr-1">
               {content.programs.map((item) => {
                 const isActive = item.pointId !== undefined && activeTitle === item.title;
                 const card = (
                   <>
-                    <h3 className="font-bold text-[15px] text-[#101010]">{item.title}</h3>
-                    <span className="self-start rounded-full bg-[#00bc7c]/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <h3 className={"whitespace-nowrap text-[14px] font-semibold md:whitespace-normal md:text-[15px] md:font-bold " + (isActive ? "text-white md:text-[#101010]" : "text-[#101010]")}>{item.title}</h3>
+                    <span className="hidden self-start rounded-full bg-[#00bc7c]/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 md:block">
                       {item.klaster}
                     </span>
-                    <p className="text-[13px] text-[#888889] leading-[1.5]">{item.description}</p>
+                    <p className="hidden text-[13px] text-[#888889] leading-[1.5] md:block">{item.description}</p>
                     {item.lokasi && (
-                      <span className="mt-1 text-[12px] text-[#898989]">Lokasi: {item.lokasi}</span>
+                      <span className="mt-1 hidden text-[12px] text-[#898989] md:block">Lokasi: {item.lokasi}</span>
                     )}
                     {item.pointId && (
-                      <span className="mt-1 flex items-center gap-1 text-[12px] font-semibold text-[#00bc7c]">
+                      <span className="mt-1 hidden items-center gap-1 text-[12px] font-semibold text-[#00bc7c] md:flex">
                         <MapPin className="h-3.5 w-3.5" strokeWidth={2} />
                         Lihat di peta
                       </span>
@@ -106,8 +106,8 @@ export default function Integration01Kelo({ className }: { className?: string })
                       type="button"
                       onClick={() => selectProgram(item)}
                       className={
-                        "w-full text-left rounded-[14px] border p-5 flex flex-col gap-2 transition-colors cursor-pointer hover:border-[#00bc7c]/60 " +
-                        (isActive ? "border-[#00bc7c] bg-[#00bc7c]/5" : "border-[#eaeaea] bg-[#f9f9f9]")
+                        "shrink-0 snap-start min-h-[44px] rounded-full border px-4 py-2 text-left flex items-center gap-2 transition-colors cursor-pointer hover:border-[#00bc7c]/60 md:w-full md:min-h-0 md:shrink md:rounded-[14px] md:p-5 md:flex-col md:items-stretch md:gap-2 " +
+                        (isActive ? "border-[#00bc7c] bg-[#00bc7c] md:bg-[#00bc7c]/5" : "border-[#eaeaea] bg-[#f9f9f9]")
                       }
                     >
                       {card}
@@ -118,7 +118,7 @@ export default function Integration01Kelo({ className }: { className?: string })
                 return (
                   <div
                     key={item.title}
-                    className="w-full rounded-[14px] border border-[#eaeaea] bg-[#f9f9f9] p-5 flex flex-col gap-2"
+                    className="shrink-0 snap-start min-h-[44px] rounded-full border border-[#eaeaea] bg-[#f9f9f9] px-4 py-2 flex items-center gap-2 md:w-full md:min-h-0 md:shrink md:rounded-[14px] md:p-5 md:flex-col md:items-stretch md:gap-2"
                   >
                     {card}
                   </div>

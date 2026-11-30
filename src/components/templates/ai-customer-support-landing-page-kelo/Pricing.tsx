@@ -19,7 +19,7 @@ export default function Pricing06Kelo({ className }: { className?: string }) {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-      <section id="tim" className={"w-full px-0 py-16 bg-[hsl(var(--background))] font-body overflow-hidden relative " + (className || "")}>
+      <section id="tim" className={"w-full px-0 py-16 md:py-20 bg-[hsl(var(--background))] font-body overflow-hidden relative " + (className || "")}>
         {/* UPPER TEXT BLOCK */}
         <div className="text-center px-6 mb-10 relative z-10">
           <motion.h2
@@ -27,7 +27,7 @@ export default function Pricing06Kelo({ className }: { className?: string }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="font-sans font-semibold text-[48px] text-[hsl(var(--foreground))] leading-[1.04] tracking-tight"
+            className="font-sans font-semibold text-[32px] sm:text-[40px] md:text-[48px] text-[hsl(var(--foreground))] leading-[1.08] md:leading-[1.04] tracking-tight"
           >
             {content.sectionHeadings.tim.heading}
           </motion.h2>
@@ -48,7 +48,7 @@ export default function Pricing06Kelo({ className }: { className?: string }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="mx-6 md:mx-10 lg:mx-auto max-w-[1200px] rounded-[20px] bg-white border border-[#eaebea] shadow-[var(--shadow-panel)] p-5 md:p-8"
+          className="mx-4 md:mx-10 lg:mx-auto max-w-[1200px] min-w-0 rounded-[20px] bg-white border border-[#eaebea] shadow-[var(--shadow-panel)] p-4 md:p-8"
         >
           <Treemap
             data={treemapData}

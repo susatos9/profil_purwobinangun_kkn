@@ -49,7 +49,7 @@ export default function Features01Kelo({ className }: { className?: string }) {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-      <section id="profil" className={"w-full px-6 py-[140px] bg-white font-sans relative overflow-hidden " + (className || "")}>
+      <section id="profil" className={"w-full px-4 md:px-6 py-20 md:py-[140px] bg-white font-sans relative overflow-hidden " + (className || "")}>
         {/* Background Decorative Elements */}
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[100px] translate-y-1/2 pointer-events-none" />
@@ -153,7 +153,7 @@ export default function Features01Kelo({ className }: { className?: string }) {
 
             <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-center pointer-events-none select-none py-8">
               {/* Glass Container */}
-              <div className="w-full max-w-[280px] bg-white/40 backdrop-blur-xl border border-white/60 rounded-[24px] p-7 shadow-2xl shadow-emerald-500/5">
+              <div className="w-full max-w-[280px] bg-white/40 backdrop-blur-xl border border-white/60 rounded-[24px] p-5 md:p-7 shadow-2xl shadow-emerald-500/5">
                 <div className="space-y-4">
                   {potensi.items.map((item: string, i: number) => (
                     <motion.div
@@ -199,7 +199,7 @@ export default function Features01Kelo({ className }: { className?: string }) {
             whileHover={{ y: -5, transition: { duration: 0.2 } }}
             className="bg-white rounded-[32px] border border-gray-200 overflow-hidden flex flex-col transition-all"
           >
-            <div className="bg-gray-50 h-72 relative flex items-center justify-center overflow-hidden border-b border-gray-200 p-8">
+            <div className="bg-gray-50 h-72 relative flex items-center justify-center overflow-hidden border-b border-gray-200 p-5 md:p-8">
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/50" />
 
               {/* Soft Background Glow */}
@@ -213,7 +213,7 @@ export default function Features01Kelo({ className }: { className?: string }) {
                   scale: [1, 1.05, 1]
                 }}
                 transition={{ duration: 6, repeat: Infinity as number, ease: "easeInOut" as const }}
-                className="absolute top-10 right-10 w-16 h-16 rounded-2xl bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_20px_40px_rgba(0,0,0,0.08),inset_0_0_20px_rgba(255,255,255,0.5)] flex items-center justify-center overflow-hidden"
+                className="absolute top-6 right-4 md:top-10 md:right-10 w-16 h-16 rounded-2xl bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_20px_40px_rgba(0,0,0,0.08),inset_0_0_20px_rgba(255,255,255,0.5)] flex items-center justify-center overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/20 to-transparent" />
                 <Rocket className="h-7 w-7 text-emerald-600 drop-shadow-md" />
@@ -316,7 +316,7 @@ export default function Features01Kelo({ className }: { className?: string }) {
             whileHover={{ y: -5, transition: { duration: 0.2 } }}
             className="bg-white rounded-[32px] border border-gray-200 overflow-hidden flex flex-col transition-all"
           >
-            <div className="bg-gray-50 h-72 relative flex flex-col items-center justify-center border-b border-gray-200 p-8">
+            <div className="bg-gray-50 h-72 relative flex flex-col items-center justify-center border-b border-gray-200 p-5 md:p-8">
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/50" />
 
               {/* Priority Mockup */}

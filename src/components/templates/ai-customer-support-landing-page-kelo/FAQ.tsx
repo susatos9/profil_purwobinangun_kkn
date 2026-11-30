@@ -55,11 +55,11 @@ export default function FAQ02Kelo({ className }: { className?: string }) {
   ];
 
   return (
-    <section id="faq" className={"bg-white py-[80px] px-6 md:px-[80px] font-sans " + (className || "")}>
+    <section id="faq" className={"bg-white py-16 md:py-[80px] px-4 md:px-[80px] font-sans " + (className || "")}>
       <div className="max-w-[780px] mx-auto">
         {/* Header */}
         <div className="text-center mb-[40px]">
-          <h2 className="text-[48px] font-semibold text-[#101010] leading-tight mb-[12px]">
+          <h2 className="text-[32px] sm:text-[40px] md:text-[48px] font-semibold text-[#101010] leading-tight mb-[12px]">
             {content.sectionHeadings.faq.heading}
           </h2>
           <p className="text-[16px] text-[#888889]">
@@ -68,13 +68,13 @@ export default function FAQ02Kelo({ className }: { className?: string }) {
         </div>
 
         {/* Category Tabs */}
-        <div className="flex justify-center gap-[8px] border-b border-[#eeefee] mb-[32px] overflow-x-auto">
+        <div className="flex justify-start md:justify-center gap-[4px] md:gap-[8px] border-b border-[#eeefee] mb-[24px] md:mb-[32px] overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => handleTabChange(tab.id)}
               className={
-                "inline-flex items-center gap-[8px] px-[20px] py-[10px] text-[15px] cursor-pointer transition-all border-b-2 whitespace-nowrap " +
+                "inline-flex min-h-[44px] items-center gap-[8px] px-[12px] md:px-[20px] py-[10px] text-[15px] cursor-pointer transition-all border-b-2 whitespace-nowrap shrink-0 " +
                 (activeTab === tab.id
                   ? "text-[#01bd7d] font-[600] border-[#01bd7d]"
                   : "text-[#888889] font-[500] border-transparent")
@@ -94,9 +94,9 @@ export default function FAQ02Kelo({ className }: { className?: string }) {
             <div key={index} className="border-b border-[#eeefee] py-[20px]">
               <button
                 onClick={() => toggleAccordion(index)}
-                className="w-full flex justify-between items-center text-left cursor-pointer group"
+                className="w-full min-h-[44px] flex justify-between items-center gap-4 text-left cursor-pointer group"
               >
-                <span className="text-[16px] font-[500] text-[#101010]">
+                <span className="text-[16px] font-[500] text-[#101010] pr-2">
                   {item.question}
                 </span>
                 <span className="text-[20px] text-[#888889] font-[300] transition-transform duration-300">

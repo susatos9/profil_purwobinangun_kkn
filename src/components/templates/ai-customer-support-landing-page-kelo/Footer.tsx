@@ -39,7 +39,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
 
   return (
     <section id="kontak" className={"w-full " + (className || "")}>
-      <div className="m-2 rounded-[20px] overflow-hidden relative h-screen min-h-[800px] flex flex-col font-sans">
+      <div className="m-2 rounded-[20px] overflow-hidden relative min-h-[640px] md:h-screen md:min-h-[800px] flex flex-col font-sans">
         {/* Background Image */}
         <div
           className="absolute inset-0 z-0"
@@ -51,13 +51,13 @@ export default function Footer04Kelo({ className }: { className?: string }) {
         />
 
         {/* Row 1 — Headline + Link Pills */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-20 pt-20 pb-10">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 md:px-20 pt-16 md:pt-20 pb-8 md:pb-10">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" as const }}
-            className="text-[48px] md:text-[80px] font-[800] text-white leading-none tracking-[-0.02em] text-center"
+            className="text-[40px] sm:text-[56px] md:text-[80px] font-[800] text-white leading-none tracking-[-0.02em] text-center break-words drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]"
           >
             {footer.headline}
           </motion.h1>
@@ -94,10 +94,10 @@ export default function Footer04Kelo({ className }: { className?: string }) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[24px] mx-5 mb-5 p-8 md:p-10 shadow-2xl"
+          className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[24px] mx-3 md:mx-5 mb-3 md:mb-5 p-6 md:p-10 shadow-2xl"
         >
           {/* Footer Row A */}
-          <div className="flex flex-col md:flex-row justify-between gap-10">
+          <div className="flex flex-col md:flex-row justify-between gap-8 md:gap-10">
             {/* Column 1 — Brand */}
             <div className="md:w-[30%]">
               <div className="flex items-center gap-2">
@@ -113,7 +113,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             {/* Column 2 — Lokasi */}
             <div>
               <h4 className="text-white text-[13px] font-semibold mb-4">Lokasi</h4>
-              <ul className="space-y-2">
+              <ul className="space-y-0 md:space-y-2">
                 {[
                   "Desa " + unit.desa,
                   "Kecamatan " + unit.kecamatan,
@@ -130,10 +130,10 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             {/* Column 3 — Navigasi */}
             <div>
               <h4 className="text-white text-[13px] font-semibold mb-4">Navigasi</h4>
-              <ul className="space-y-2">
+              <ul className="space-y-0 md:space-y-2">
                 {nav.map((item: { label: string; href: string }) => (
                   <li key={item.href}>
-                    <a href={item.href} className="text-white/60 text-[13px] hover:text-white transition-colors">
+                    <a href={item.href} className="inline-flex min-h-[44px] items-center text-white/60 text-[13px] hover:text-white transition-colors md:min-h-0">
                       {item.label}
                     </a>
                   </li>
@@ -144,14 +144,14 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             {/* Column 4 — Kontak */}
             <div>
               <h4 className="text-white text-[13px] font-semibold mb-4">Kontak</h4>
-              <ul className="space-y-2">
+              <ul className="space-y-0 md:space-y-2">
                 <li>
-                  <a href={footer.instagram} target="_blank" rel="noopener noreferrer" className="text-white/60 text-[13px] hover:text-white transition-colors">
+                  <a href={footer.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-white/60 text-[13px] hover:text-white transition-colors md:min-h-0">
                     Instagram
                   </a>
                 </li>
                 <li>
-                  <a href={"mailto:" + footer.email} className="text-white/60 text-[13px] hover:text-white transition-colors">
+                  <a href={"mailto:" + footer.email} className="inline-flex min-h-[44px] items-center break-all text-white/60 text-[13px] hover:text-white transition-colors md:min-h-0">
                     {footer.email}
                   </a>
                 </li>
@@ -170,7 +170,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+                    className="w-11 h-11 md:w-8 md:h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
                     aria-label={social.name}
                   >
                     {social.icon}

@@ -72,7 +72,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-      <section id="alur" className={"w-full px-6 md:px-12 lg:px-20 py-24 bg-white relative overflow-hidden " + (className || "")}>
+      <section id="alur" className={"w-full px-4 md:px-12 lg:px-20 py-16 md:py-24 bg-white relative overflow-hidden " + (className || "")}>
         {/* Decorative Background Elements */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
           <motion.div
@@ -99,9 +99,9 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" as const }}
           viewport={{ once: true }}
-          className="text-center mb-20 flex flex-col items-center gap-4 relative z-10"
+          className="text-center mb-12 md:mb-20 flex flex-col items-center gap-4 relative z-10"
         >
-          <h2 className="font-bold text-[48px] text-center leading-[1.1] max-w-2xl">
+          <h2 className="font-bold text-[32px] sm:text-[40px] md:text-[48px] text-center leading-[1.1] max-w-2xl">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -123,7 +123,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
 
         <div className="mx-auto w-full max-w-[1200px] relative z-10">
           {/* Timeline Axis */}
-          <div className="px-10 md:px-14">
+          <div className="px-6 md:px-14">
             <div
               role="group"
               aria-label="Linimasa sejarah kalurahan"
@@ -164,7 +164,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
                     onClick={() => moveTo(index)}
                     aria-label={milestone.year + ": " + milestone.title}
                     aria-current={isActive ? "step" : undefined}
-                    className="absolute top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#00bc7c]/50"
+                    className="absolute top-1/2 flex h-11 w-11 md:h-6 md:w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#00bc7c]/50"
                     style={{ left: toPercent(milestone.at) + "%" }}
                   >
                     <span
@@ -197,7 +197,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
                 <motion.div
                   key={active.id}
                   {...fadeSlide}
-                  className="relative h-[260px] min-h-[320px] md:h-auto"
+                  className="relative h-[240px] min-h-[240px] sm:h-[260px] sm:min-h-[320px] md:h-auto"
                 >
                   <img
                     src={active.image}
@@ -221,7 +221,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
                       aria-label="Sebelumnya"
                       disabled={activeIndex === 0}
                       onClick={() => moveTo(activeIndex - 1)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#eaebea] bg-white text-[#101010] transition-colors hover:bg-[#f6f7f6] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#eaebea] bg-white text-[#101010] transition-colors hover:bg-[#f6f7f6] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -230,7 +230,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
                       aria-label="Berikutnya"
                       disabled={activeIndex === lastIndex}
                       onClick={() => moveTo(activeIndex + 1)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#eaebea] bg-white text-[#101010] transition-colors hover:bg-[#f6f7f6] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#eaebea] bg-white text-[#101010] transition-colors hover:bg-[#f6f7f6] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -239,7 +239,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
 
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={active.id} {...fadeSlide} className="mt-6 flex flex-1 flex-col gap-4">
-                    <h3 className="text-[26px] font-bold leading-tight text-[#101010]">{active.title}</h3>
+                    <h3 className="text-[22px] md:text-[26px] font-bold leading-tight text-[#101010] break-words">{active.title}</h3>
                     <p className="text-[15px] leading-[1.7] text-[#555]">{active.description}</p>
                     <div className="mt-auto grid grid-cols-2 gap-3 pt-2">
                       {active.stats.map((stat) => (
@@ -267,7 +267,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
               </div>
               {readout && (
                 <div className="md:text-right">
-                  <p className="text-[28px] font-bold leading-tight text-[#101010]">
+                  <p className="text-[24px] md:text-[28px] font-bold leading-tight text-[#101010]">
                     {formatNumber(readout.jiwa) + " jiwa"}
                   </p>
                   <p className="text-[12px] text-[#898989]">{readout.label}</p>
@@ -314,7 +314,7 @@ export default function HowItWorks01Kelo({ className }: { className?: string }) 
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
           viewport={{ once: true }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-16 relative z-10"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12 md:mt-16 relative z-10"
         >
           <motion.a
             href="#program"

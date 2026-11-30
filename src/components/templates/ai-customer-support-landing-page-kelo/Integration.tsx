@@ -32,11 +32,11 @@ export default function Integration01Kelo({ className }: { className?: string })
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" crossOrigin="anonymous" />
 
-      <section id="program" className={"bg-white py-20 px-6 md:px-20 font-sans overflow-hidden " + (className || "")}>
+      <section id="program" className={"bg-white py-14 md:py-20 px-4 md:px-20 font-sans overflow-hidden " + (className || "")}>
         <div className="max-w-[1200px] mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8 md:mb-10">
             <div className="flex-1">
-              <h2 className="font-semibold text-4xl md:text-[42px] text-[#101010] mb-2 leading-tight">
+              <h2 className="font-semibold text-[32px] sm:text-4xl md:text-[42px] text-[#101010] mb-2 leading-tight">
                 {content.sectionHeadings.program.heading}
               </h2>
               <p className="text-[15px] text-[#888889]">Peta wilayah dan potensi Kalurahan Purwobinangun</p>
@@ -45,7 +45,7 @@ export default function Integration01Kelo({ className }: { className?: string })
 
           <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6">
             <div className="order-1 lg:order-2 flex flex-col gap-2">
-              <div className="relative z-0 h-[420px] lg:h-[560px] rounded-[20px] overflow-hidden border border-[#eaebea]">
+              <div className="relative z-0 h-[320px] sm:h-[420px] lg:h-[560px] rounded-[20px] overflow-hidden border border-[#eaebea]">
                 <iframe
                   key={mapSrc}
                   src={mapSrc}
@@ -60,7 +60,7 @@ export default function Integration01Kelo({ className }: { className?: string })
                   <button
                     type="button"
                     onClick={() => setActiveTitle(null)}
-                    className="absolute top-3 left-3 z-10 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-[#00bc7c] shadow cursor-pointer"
+                    className="absolute top-3 left-3 z-10 flex min-h-[44px] items-center rounded-full bg-white/90 px-4 text-[12px] font-semibold text-[#00bc7c] shadow cursor-pointer"
                   >
                     Tampilkan seluruh desa
                   </button>
@@ -71,7 +71,7 @@ export default function Integration01Kelo({ className }: { className?: string })
                 href={mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="self-end text-[12px] text-[#00bc7c] font-semibold hover:underline"
+                className="self-end flex min-h-[44px] items-center text-[12px] text-[#00bc7c] font-semibold hover:underline"
               >
                 Buka di Google Maps ↗
               </a>
@@ -127,7 +127,7 @@ export default function Integration01Kelo({ className }: { className?: string })
             </div>
           </div>
 
-          <p className="mt-4 text-[12px] text-[#898989]">
+          <p className="mt-4 text-[12px] leading-relaxed text-[#898989]">
             Peta: Google Maps. Titik lokasi potensi: situs resmi purwobinangun.desa.id dan OpenStreetMap.
           </p>
         </div>

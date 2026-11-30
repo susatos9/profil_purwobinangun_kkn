@@ -9,9 +9,11 @@ const DEFAULT_ZOOM = 13;
 const POINT_ZOOM = 16;
 
 export default function Integration01Kelo({ className }: { className?: string }) {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  // Several potensi share one map point (e.g. UMKM at the kantor), so the selection tracks the item, not the point.
+  const [activeTitle, setActiveTitle] = useState<string | null>(null);
 
-  const activePoint = mapPoints.find((p) => p.id === activeId) ?? null;
+  const activeProgram = content.programs.find((p) => p.title === activeTitle);
+  const activePoint = mapPoints.find((p) => p.id === activeProgram?.pointId) ?? null;
   const query = activePoint ? `${activePoint.lat},${activePoint.lng}` : DEFAULT_QUERY;
   const zoom = activePoint ? POINT_ZOOM : DEFAULT_ZOOM;
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&hl=id&output=embed`;
@@ -21,7 +23,7 @@ export default function Integration01Kelo({ className }: { className?: string })
     if (!item.pointId) return;
     const point = mapPoints.find((p) => p.id === item.pointId);
     if (!point) return;
-    setActiveId(point.id);
+    setActiveTitle(item.title);
   };
 
   return (
@@ -57,7 +59,7 @@ export default function Integration01Kelo({ className }: { className?: string })
                 {activePoint && (
                   <button
                     type="button"
-                    onClick={() => setActiveId(null)}
+                    onClick={() => setActiveTitle(null)}
                     className="absolute top-3 left-3 z-10 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-[#00bc7c] shadow cursor-pointer"
                   >
                     Tampilkan seluruh desa
@@ -77,7 +79,7 @@ export default function Integration01Kelo({ className }: { className?: string })
 
             <div className="order-2 lg:order-1 flex flex-col gap-3 lg:max-h-[560px] lg:overflow-y-auto pr-1">
               {content.programs.map((item) => {
-                const isActive = item.pointId !== undefined && activeId === item.pointId;
+                const isActive = item.pointId !== undefined && activeTitle === item.title;
                 const card = (
                   <>
                     <h3 className="font-bold text-[15px] text-[#101010]">{item.title}</h3>

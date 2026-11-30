@@ -126,51 +126,6 @@ export default function FAQ02Kelo({ className }: { className?: string }) {
             </div>
           ))}
         </div>
-
-        {/* Bottom Contact Card */}
-        <div className="mt-[48px] bg-[#f6f6f8] rounded-[14px] p-[24px] md:p-[32px] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center">
-            <div className="flex -space-x-[12px]">
-              {content.faq.contact.initials.map((initial: string, i: number) => (
-                <div
-                  key={initial + "-" + i}
-                  className="w-[44px] h-[44px] rounded-full border-2 border-white relative bg-[#00bc7c] text-white text-[15px] font-semibold flex items-center justify-center"
-                  style={{ zIndex: 3 - i }}
-                  aria-hidden="true"
-                >
-                  {initial}
-                </div>
-              ))}
-            </div>
-            <div className="ml-[16px]">
-              <p className="font-[600] text-[15px] text-[#101010]">{content.faq.contact.title}</p>
-              <p className="text-[14px] text-[#888889]">{content.faq.contact.description}</p>
-            </div>
-          </div>
-          <a
-            href="#kontak"
-            className="relative group bg-[#101010] text-white rounded-[16px] px-[24px] py-[14px] text-[15px] font-[600] transition-all hover:bg-[#1a1a1a] flex items-center gap-3 overflow-hidden"
-          >
-            <span className="relative z-10" style={{ textShadow: "0.5px 0 0 rgba(255,0,0,0.4), -0.5px 0 0 rgba(0,255,255,0.4)" }}>
-              {content.faq.contact.button}
-            </span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="relative z-10 transition-transform group-hover:translate-x-1"
-            >
-              <path d="M7 7v6a2 2 0 0 0 2 2h9" />
-              <path d="m15 11 4 4-4 4" />
-            </svg>
-            <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-[120%] h-[20px] bg-[radial-gradient(circle,rgba(160,100,255,0.4),rgba(100,150,255,0.2),transparent_70%)] blur-[15px] pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity" />
-          </a>
-        </div>
       </div>
     </section>
   );

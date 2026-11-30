@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Mountain } from "lucide-react";
 import { content } from "@/content";
 
 export default function Footer04Kelo({ className }: { className?: string }) {
@@ -51,13 +52,13 @@ export default function Footer04Kelo({ className }: { className?: string }) {
         />
 
         {/* Row 1 — Headline + Link Pills */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 md:px-20 pt-12 md:pt-20 pb-6 md:pb-10">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 md:px-20 pt-2 md:pt-20 pb-1 md:pb-10">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" as const }}
-            className="text-[30px] sm:text-[44px] md:text-[80px] font-[800] text-white leading-none tracking-[-0.02em] text-center break-words drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]"
+            className="hidden md:block font-[800] md:text-[80px] text-white leading-none tracking-[-0.02em] text-center break-words drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]"
           >
             {footer.headline}
           </motion.h1>
@@ -67,7 +68,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" as const }}
-            className="mt-6 md:mt-10 w-full max-w-[520px] h-14 md:h-16 p-1.5 md:p-2 gap-2 bg-white/18 backdrop-blur-md rounded-full border border-white/25 flex overflow-hidden"
+            className="mt-0 md:mt-10 w-full max-w-[520px] h-[52px] md:h-16 p-1 md:p-2 gap-2 bg-white/18 backdrop-blur-md rounded-full border border-white/25 flex overflow-hidden"
           >
             <a
               href={footer.instagram}
@@ -94,13 +95,14 @@ export default function Footer04Kelo({ className }: { className?: string }) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[20px] md:rounded-[24px] mx-3 md:mx-5 mb-3 md:mb-5 p-5 md:p-10 shadow-2xl"
+          className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[20px] md:rounded-[24px] mx-3 md:mx-5 mb-1 md:mb-5 px-3 py-2.5 md:p-10 shadow-2xl"
         >
           {/* Footer Row A */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:flex-row md:justify-between md:gap-10">
             {/* Column 1 — Brand */}
-            <div className="col-span-2 md:w-[30%]">
-              <div className="flex items-center gap-2">
+            <div className="col-span-2 text-center md:text-left md:w-[30%]">
+              <div className="flex items-center justify-center gap-2 md:justify-start">
+                <Mountain className="h-5 w-5 text-white md:hidden" aria-hidden="true" />
                 <span className="text-white font-semibold text-[18px] leading-none tracking-tight">
                   {unit.name}
                 </span>
@@ -111,7 +113,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             </div>
 
             {/* Column 2 — Lokasi */}
-            <div>
+            <div className="hidden md:block">
               <h4 className="text-white text-[12px] md:text-[13px] font-semibold mb-2 md:mb-4">Lokasi</h4>
               <ul className="space-y-0 md:space-y-2">
                 {[
@@ -128,7 +130,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             </div>
 
             {/* Column 3 — Navigasi */}
-            <div>
+            <div className="hidden md:block">
               <h4 className="text-white text-[12px] md:text-[13px] font-semibold mb-2 md:mb-4">Navigasi</h4>
               <ul className="space-y-0 md:space-y-2">
                 {nav.map((item: { label: string; href: string }) => (
@@ -142,7 +144,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
             </div>
 
             {/* Column 4 — Kontak */}
-            <div className="col-span-2 md:col-auto">
+            <div className="hidden md:block">
               <h4 className="text-white text-[12px] md:text-[13px] font-semibold mb-2 md:mb-4">Kontak</h4>
               <ul className="space-y-0 md:space-y-2">
                 <li>
@@ -160,7 +162,7 @@ export default function Footer04Kelo({ className }: { className?: string }) {
           </div>
 
           {/* Footer Row B */}
-          <div className="mt-5 md:mt-6 pt-4 md:pt-5 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="mt-2 md:mt-6 pt-2 md:pt-5 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4">
             <div className="flex items-center gap-4">
               <span className="hidden md:inline text-white/50 text-[12px]">Ikuti kami:</span>
               <div className="flex gap-3 md:gap-4">
@@ -178,12 +180,13 @@ export default function Footer04Kelo({ className }: { className?: string }) {
                 ))}
               </div>
             </div>
-            <span className="text-white/50 text-[12px]">© 2026 Kalurahan Purwobinangun</span>
+            <span className="hidden md:inline text-white/50 text-[12px]">© 2026 Kalurahan Purwobinangun</span>
           </div>
 
           {/* Photo credit */}
-          <p className="mt-3 md:mt-4 text-white/40 text-[10px] md:text-[11px] leading-relaxed">
-            Foto: Wikimedia Commons — Saska Rahmad Feriska (CC BY-SA 4.0), Bakti Wawan Kartyawan (CC BY-SA 4.0), Kennf1 (CC BY 4.0), Lip Kee (CC BY-SA 2.0), Nerissa Lyra (CC BY-SA 4.0). Data: purwobinangun.desa.id
+          <p className="mt-1.5 md:mt-4 text-center md:text-left text-white/40 text-[10px] md:text-[11px] leading-snug md:leading-relaxed">
+            <span className="md:hidden">© 2026 Kalurahan Purwobinangun. Foto: Wikimedia Commons (CC BY-SA / CC BY). Data: purwobinangun.desa.id</span>
+            <span className="hidden md:inline">Foto: Wikimedia Commons — Saska Rahmad Feriska (CC BY-SA 4.0), Bakti Wawan Kartyawan (CC BY-SA 4.0), Kennf1 (CC BY 4.0), Lip Kee (CC BY-SA 2.0), Nerissa Lyra (CC BY-SA 4.0). Data: purwobinangun.desa.id</span>
           </p>
         </motion.div>
       </div>
